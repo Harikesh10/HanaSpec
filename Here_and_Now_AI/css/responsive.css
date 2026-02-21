@@ -1,0 +1,637 @@
+/**
+ * responsive.css
+ * Responsive design breakpoints and mobile-first layout adjustments
+ */
+
+/* ============================================================================
+   Breakpoints
+   sm: 640px   (small phones)
+   md: 768px   (tablets)
+   lg: 1024px  (desktops)
+   xl: 1440px  (large screens)
+   ============================================================================ */
+
+/* ============================================================================
+   Tablet Breakpoint (768px and up)
+   ============================================================================ */
+
+@media (min-width: 768px) {
+  /* Typography - Increase heading sizes */
+  h1 {
+    font-size: 4rem;
+  }
+
+  h2 {
+    font-size: 2.5rem;
+  }
+
+  h3 {
+    font-size: 1.875rem;
+  }
+
+  /* Spacing - More breathing room on tablets */
+  .section {
+    padding: 80px 0;
+  }
+
+  .container {
+    padding: 0 40px;
+  }
+
+  /* Header & Navigation */
+  .navbar {
+    padding: 24px 0;
+  }
+
+  .nav-links {
+    gap: 48px;
+  }
+
+  /* Hero Section - Larger on tablet */
+  .hero-title {
+    font-size: 3.5rem;
+  }
+
+  .hero-tagline {
+    font-size: 1.25rem;
+  }
+
+  /* Projects Grid - 2 columns on tablet */
+  .projects-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .project-card {
+    height: 100%;
+  }
+
+  .project-image {
+    height: 250px;
+  }
+
+  /* Timeline - Proper alternating layout on tablet */
+  .timeline-container {
+    padding: 40px 0;
+    position: relative;
+  }
+
+  /* Add vertical line through timeline */
+  .timeline-container::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: var(--color-border);
+    transform: translateX(-50%);
+  }
+
+  .timeline-entry {
+    margin-bottom: 60px;
+    position: relative;
+  }
+
+  /* Position timeline dots on the line */
+  .timeline-dot {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  /* Alternate left and right for odd/even entries */
+  .timeline-entry:nth-child(odd) .timeline-content {
+    margin-right: 0;
+    margin-left: auto;
+    width: calc(50% - 40px);
+    border-left: 1px solid var(--color-border);
+    border-right: none;
+    text-align: right;
+  }
+
+  .timeline-entry:nth-child(even) .timeline-content {
+    margin-left: 0;
+    margin-right: auto;
+    width: calc(50% - 40px);
+    border-left: none;
+    border-right: 1px solid var(--color-border);
+    text-align: left;
+  }
+
+  .timeline-entry:nth-child(odd):hover .timeline-content {
+    transform: translateX(4px);
+  }
+
+  .timeline-entry:nth-child(even):hover .timeline-content {
+    transform: translateX(-4px);
+  }
+
+  /* Contact Form - Wider on tablet */
+  .contact-form {
+    max-width: 500px;
+    padding: 48px;
+  }
+
+  /* Footer - Better spacing */
+  .footer {
+    padding: 48px 0;
+  }
+
+  .footer-content {
+    gap: 32px;
+  }
+
+  .social-links {
+    gap: 24px;
+  }
+}
+
+/* ============================================================================
+   Desktop Breakpoint (1024px and up)
+   ============================================================================ */
+
+@media (min-width: 1024px) {
+  /* Typography - Full desktop sizes */
+  h1 {
+    font-size: 4.5rem;
+  }
+
+  h2 {
+    font-size: 3rem;
+  }
+
+  h3 {
+    font-size: 2rem;
+  }
+
+  /* Container - Optimal reading width */
+  .container {
+    padding: 0;
+  }
+
+  /* Spacing - Even more generous */
+  .section {
+    padding: 100px 0;
+  }
+
+  /* Header - Desktop nav styling */
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+  }
+
+  .nav-links {
+    gap: 60px;
+    display: flex;
+  }
+
+  /* Hero Section - Full screen desktop experience */
+  .hero {
+    min-height: 100vh;
+  }
+
+  .hero-content {
+    max-width: 900px;
+  }
+
+  .hero-title {
+    font-size: 5rem;
+    margin-bottom: 16px;
+  }
+
+  .hero-tagline {
+    font-size: 1.5rem;
+  }
+
+  /* Projects Grid - 3 columns on desktop */
+  .projects-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+
+  .project-card {
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  }
+
+  .project-image {
+    height: 280px;
+  }
+
+  /* Timeline - Enhanced alternating desktop layout */
+  .timeline-container {
+    padding: 60px 0;
+  }
+
+  .timeline-entry {
+    margin-bottom: 80px;
+  }
+
+  .timeline-content {
+    padding: 32px;
+    font-size: 1.1rem;
+  }
+
+  .timeline-title {
+    font-size: 1.5rem;
+  }
+
+  .timeline-entry:nth-child(odd) .timeline-content {
+    width: calc(50% - 50px);
+  }
+
+  .timeline-entry:nth-child(even) .timeline-content {
+    width: calc(50% - 50px);
+  }
+
+  /* Better hover state for timeline */
+  .timeline-entry:hover .timeline-dot {
+    width: 28px;
+    height: 28px;
+    box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.2);
+  }
+
+  /* Contact Form - Large comfortable form */
+  .contact-form {
+    max-width: 600px;
+    padding: 60px;
+    margin: 60px auto;
+  }
+
+  .form-group {
+    margin-bottom: 32px;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    padding: 14px 18px;
+    font-size: 1rem;
+  }
+
+  .form-group textarea {
+    min-height: 180px;
+  }
+
+  /* Button sizing */
+  .btn {
+    padding: 14px 32px;
+    font-size: 1.1rem;
+  }
+
+  /* Footer - Full width desktop footer */
+  .footer {
+    padding: 60px 0;
+  }
+
+  .footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .social-links {
+    gap: 32px;
+  }
+
+  .social-links a {
+    font-size: 1.1rem;
+  }
+}
+
+/* ============================================================================
+   Large Screen Breakpoint (1440px and up)
+   ============================================================================ */
+
+@media (min-width: 1440px) {
+  /* Typography - Maximum desktop sizes */
+  h1 {
+    font-size: 5.5rem;
+    letter-spacing: -0.03em;
+  }
+
+  h2 {
+    font-size: 3.5rem;
+  }
+
+  p {
+    font-size: 1.125rem;
+  }
+
+  /* Spacing - Maximum generous spacing */
+  .section {
+    padding: 120px 0;
+  }
+
+  /* Hero Section - Epic hero on large screens */
+  .hero {
+    min-height: calc(100vh + 100px);
+  }
+
+  .hero-title {
+    font-size: 6rem;
+    margin-bottom: 24px;
+  }
+
+  .hero-tagline {
+    font-size: 1.75rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 48px;
+  }
+
+  .hero-content {
+    max-width: 1000px;
+  }
+
+  /* Projects Grid - Maintained 3 columns with better spacing */
+  .projects-grid {
+    gap: 48px;
+  }
+
+  .project-card {
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .project-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+  }
+
+  .project-image {
+    height: 320px;
+  }
+
+  .project-content {
+    padding: 32px;
+  }
+
+  /* Timeline - Luxurious spacing on large screens */
+  .timeline-container {
+    padding: 80px 0;
+  }
+
+  .timeline-entry {
+    margin-bottom: 100px;
+  }
+
+  .timeline-content {
+    padding: 40px;
+  }
+
+  .timeline-date {
+    font-size: 1rem;
+  }
+
+  .timeline-title {
+    font-size: 1.75rem;
+    margin-bottom: 8px;
+  }
+
+  .timeline-org {
+    font-size: 1rem;
+  }
+
+  .timeline-description {
+    font-size: 1.1rem;
+  }
+
+  /* Contact Form - Premium form experience */
+  .contact-form {
+    max-width: 700px;
+    padding: 80px;
+    margin: 80px auto;
+  }
+
+  .form-group {
+    margin-bottom: 40px;
+  }
+
+  .form-group label {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    padding: 16px 20px;
+    font-size: 1.1rem;
+  }
+
+  .form-group textarea {
+    min-height: 200px;
+  }
+
+  /* Enhanced button */
+  .btn {
+    padding: 16px 40px;
+    font-size: 1.125rem;
+  }
+
+  .btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(37, 99, 235, 0.3);
+  }
+
+  /* Footer - Premium footer on large screens */
+  .footer {
+    padding: 80px 0;
+  }
+
+  .footer-content {
+    gap: 60px;
+  }
+
+  .footer-content p {
+    font-size: 1.05rem;
+  }
+
+  .social-links {
+    gap: 40px;
+  }
+
+  .social-links a {
+    font-size: 1.2rem;
+  }
+}
+
+/* ============================================================================
+   Mobile-to-Desktop Transitions
+   ============================================================================ */
+
+/* Mobile Navigation Adjustments */
+@media (max-width: 767px) {
+  .nav-links {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .navbar {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .hero-title {
+    font-size: 2.5rem;
+  }
+
+  .hero-tagline {
+    font-size: 1rem;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-image {
+    height: 200px;
+  }
+
+  /* Timeline - Stacked on mobile */
+  .timeline-container::before {
+    display: none;
+  }
+
+  .timeline-entry {
+    margin-left: 0;
+    margin-bottom: 40px;
+  }
+
+  .timeline-dot {
+    position: static;
+    margin-bottom: 16px;
+    transform: translateX(0);
+  }
+
+  /* Mobile timeline - all entries stack left */
+  .timeline-entry:nth-child(odd) .timeline-content,
+  .timeline-entry:nth-child(even) .timeline-content {
+    width: 100%;
+    margin: 0;
+    border-left: 1px solid var(--color-border);
+    border-right: none;
+    text-align: left;
+    padding: 16px;
+  }
+
+  .timeline-entry:hover .timeline-content {
+    transform: translateX(0);
+  }
+
+  .timeline-entry:nth-child(odd):hover .timeline-content {
+    transform: translateX(0);
+  }
+
+  /* Mobile scroll animations for timeline - ensure they don't conflict */
+  .timeline-entry.scroll-animate-left,
+  .timeline-entry.scroll-animate-right {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: translateX(0) !important;
+  }
+
+  .timeline-entry.scroll-animate-left.in-view,
+  .timeline-entry.scroll-animate-right.in-view {
+    animation: fadeInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  /* Form on mobile */
+  .contact-form {
+    padding: 24px;
+    max-width: 100%;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .footer {
+    padding: 32px 0;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+
+  .social-links {
+    justify-content: center;
+  }
+}
+
+/* ============================================================================
+   Landscape Orientation Adjustments
+   ============================================================================ */
+
+@media (max-width: 768px) and (orientation: landscape) {
+  .hero {
+    min-height: auto;
+    padding: 60px 0;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .hero-tagline {
+    font-size: 0.95rem;
+  }
+
+  .section {
+    padding: 40px 0;
+  }
+}
+
+/* ============================================================================
+   High DPI / Retina Screens
+   ============================================================================ */
+
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  /* Slightly adjust shadows for retina to prevent anti-aliasing artifacts */
+  .btn:hover {
+    box-shadow: var(--shadow-xl);
+  }
+
+  .project-card:hover {
+    box-shadow: var(--shadow-xl);
+  }
+}
+
+/* ============================================================================
+   Print Styles
+   ============================================================================ */
+
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+
+  .header,
+  .footer,
+  .contact-form,
+  .btn {
+    display: none;
+  }
+
+  .section {
+    page-break-inside: avoid;
+  }
+
+  a {
+    color: #0066cc;
+    text-decoration: underline;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    page-break-after: avoid;
+  }
+}

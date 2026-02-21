@@ -1,0 +1,453 @@
+/**
+ * animations.css
+ * Animation keyframes and motion definitions
+ */
+
+/* ============================================================================
+   Keyframe Animations
+   ============================================================================ */
+
+/**
+ * Fade In Up - Elements fade in while moving up
+ * Used for: Hero content, hero CTA, section titles
+ */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/**
+ * Fade In - Elements fade in without movement
+ * Used for: Section introductions, cards
+ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/**
+ * Slide In Left - Elements slide in from left
+ * Used for: Timeline alternate entries, sidebar content
+ */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/**
+ * Slide In Right - Elements slide in from right
+ * Used for: Timeline alternate entries
+ */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/**
+ * Scale In - Elements scale up while fading in
+ * Used for: Project cards, contact form elements
+ */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/**
+ * Float - Subtle vertical float animation
+ * Used for: CTAs, decorative elements
+ */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/**
+ * Pulse - Subtle pulsing effect
+ * Used for: Primary buttons, important links
+ */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/**
+ * Glow - Text glow effect
+ * Used for: Hero title, section headings
+ */
+@keyframes glow {
+  0%, 100% {
+    text-shadow: 0 0 10px rgba(37, 99, 235, 0.3);
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(37, 99, 235, 0.6);
+  }
+}
+
+/**
+ * Jiggle - playful hover animation
+ * Used for: Project cards on hover
+ */
+@keyframes jiggle {
+  0% {
+    transform: translateY(-4px) rotate(0deg);
+  }
+  25% {
+    transform: translate(-4px, -6px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate(2px, -2px) rotate(1.5deg);
+  }
+  75% {
+    transform: translate(-2px, -5px) rotate(-1deg);
+  }
+  100% {
+    transform: translateY(-4px) rotate(0deg);
+  }
+}
+
+/**
+ * Underline Animation - Animated underline for links
+ * Used for: Navigation links, inline links
+ */
+@keyframes underlineAnimation {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/**
+ * Shimmer - Shimmer loading effect
+ * Used for: Loading states, placeholder cards
+ */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+/* ============================================================================
+   Animation Classes
+   ============================================================================ */
+
+/**
+ * .fade-in-up - Apply fadeInUp animation
+ * Duration: 0.8s, Easing: ease-out cubic
+ * Delay: Can be modified with .delay-{n} classes
+ */
+.fade-in-up {
+  animation: fadeInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  opacity: 0;
+}
+
+.fade-in-up.delay-1 {
+  animation-delay: 0.1s;
+}
+
+.fade-in-up.delay-2 {
+  animation-delay: 0.2s;
+}
+
+.fade-in-up.delay-3 {
+  animation-delay: 0.3s;
+}
+
+.fade-in-up.delay-4 {
+  animation-delay: 0.4s;
+}
+
+.fade-in-up.delay-5 {
+  animation-delay: 0.5s;
+}
+
+/**
+ * .fade-in - Apply fadeIn animation
+ * Duration: 0.6s, Easing: ease-in-out
+ */
+.fade-in {
+  animation: fadeIn 0.6s ease-in-out forwards;
+  opacity: 0;
+}
+
+.fade-in.delay-1 {
+  animation-delay: 0.1s;
+}
+
+.fade-in.delay-2 {
+  animation-delay: 0.2s;
+}
+
+.fade-in.delay-3 {
+  animation-delay: 0.3s;
+}
+
+/**
+ * .slide-in-left - Apply slideInLeft animation
+ * Used for alternating timeline entries
+ */
+.slide-in-left {
+  animation: slideInLeft 0.7s ease-out forwards;
+  opacity: 0;
+}
+
+.slide-in-left.delay-1 {
+  animation-delay: 0.1s;
+}
+
+.slide-in-left.delay-2 {
+  animation-delay: 0.2s;
+}
+
+/**
+ * .slide-in-right - Apply slideInRight animation
+ * Used for alternating timeline entries
+ */
+.slide-in-right {
+  animation: slideInRight 0.7s ease-out forwards;
+  opacity: 0;
+}
+
+.slide-in-right.delay-1 {
+  animation-delay: 0.1s;
+}
+
+.slide-in-right.delay-2 {
+  animation-delay: 0.2s;
+}
+
+/**
+ * .scale-in - Apply scaleIn animation
+ * Duration: 0.6s, Easing: cubic-bezier
+ */
+.scale-in {
+  animation: scaleIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.scale-in.delay-1 {
+  animation-delay: 0.1s;
+}
+
+.scale-in.delay-2 {
+  animation-delay: 0.2s;
+}
+
+.scale-in.delay-3 {
+  animation-delay: 0.3s;
+}
+
+/**
+ * .float - Apply float animation
+ * Duration: 3s, Easing: ease-in-out, Infinite loop
+ * Used for CTAs, hero buttons
+ */
+.float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/**
+ * .pulse - Apply pulse animation
+ * Duration: 2s, Easing: ease-in-out, Infinite loop
+ * Used for primary buttons, important elements
+ */
+.pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/**
+ * .glow - Apply glow animation
+ * Duration: 2.5s, Easing: ease-in-out, Infinite loop
+ * Used for hero title, section headings
+ */
+.glow {
+  animation: glow 2.5s ease-in-out infinite;
+}
+
+/**
+ * .shimmer - Apply shimmer loading animation
+ * Used for loading placeholders
+ */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(255, 255, 255, 0.15) 50%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* ============================================================================
+   Intersection Observer Animation States
+   ============================================================================ */
+
+/**
+ * .scroll-animate - Ready to animate on scroll
+ * Applied by JavaScript when element enters viewport
+ */
+.scroll-animate {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.scroll-animate.in-view {
+  animation: fadeInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/**
+ * .scroll-animate-left - Left variant for timeline
+ * Applied by JavaScript when element enters viewport
+ */
+.scroll-animate-left {
+  opacity: 0;
+  transform: translateX(-40px);
+}
+
+.scroll-animate-left.in-view {
+  animation: slideInLeft 0.7s ease-out forwards;
+}
+
+/**
+ * .scroll-animate-right - Right variant for timeline
+ * Applied by JavaScript when element enters viewport
+ */
+.scroll-animate-right {
+  opacity: 0;
+  transform: translateX(40px);
+}
+
+.scroll-animate-right.in-view {
+  animation: slideInRight 0.7s ease-out forwards;
+}
+
+/**
+ * .scroll-animate-scale - Scale variant for cards
+ * Applied by JavaScript when element enters viewport
+ */
+.scroll-animate-scale {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.scroll-animate-scale.in-view {
+  animation: scaleIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* ============================================================================
+   Form Animation States
+   ============================================================================ */
+
+/**
+ * .form-shake - Shake animation for form errors
+ * Applied to form inputs on validation error
+ */
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+.form-shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+/**
+ * .form-success - Success animation when form submits
+ * Applied to success message
+ */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-success {
+  animation: slideUp 0.5s ease-out;
+}
+
+/* ============================================================================
+   Accessibility: Respect prefers-reduced-motion
+   ============================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .fade-in-up,
+  .fade-in,
+  .slide-in-left,
+  .slide-in-right,
+  .scale-in,
+  .float,
+  .pulse,
+  .glow,
+  .scroll-animate,
+  .scroll-animate-left,
+  .scroll-animate-right,
+  .scroll-animate-scale,
+  .form-shake,
+  .form-success {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
